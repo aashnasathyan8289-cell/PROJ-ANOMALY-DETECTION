@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>IoT Attack Detector</title>
+
+    <style>
+        html, body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: url("{{ url_for('static', filename='images/img5.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 30px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* body::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 0;
+        } */
+
+        .main-container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 25px;
+            transition: all 0.4s ease;
+        }
+
+        .center-mode {
+            justify-content: center;
+        }
+
+        .split-mode {
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* FORM CARD */
+        .form-card {
+            background: white;
+            width: 450px;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        /* SMALL RESULT CARD */
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            min-width: 350px;
+            max-width: 400px;
+            font-size: 14px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 14px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 9px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 22px;
+            width: 100%;
+            padding: 12px;
+            background: black;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #222;
+        }
+
+        .confidence {
+            margin-top: 6px;
+            font-size: 13px;
+        }
+
+        .attack-explanation {
+            margin-top: 10px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #555;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container {% if prediction %}split-mode{% else %}center-mode{% endif %}">
+
+        <!-- FORM -->
+        <div class="form-card">
+            <h1>IoT Attack Detector</h1>
+
+            <form method="POST">
+
+                <label>Packet Rate</label>
+                <input name="packet_rate" required>
+
+                <label>Byte Rate</label>
+                <input name="byte_rate" required>
+
+                <label>Average Packet Size</label>
+                <input name="avg_pkt_size" required>
+
+                <label>Flow Duration</label>
+                <input name="flow_duration" required>
+
+                <label>Inter Arrival Time</label>
+                <input name="inter_arrival_time" required>
+
+                <label>Jitter</label>
+                <input name="jitter" required>
+
+                <label>Burstiness</label>
+                <input name="burstiness" required>
+
+                <label>Unique Destination IPs</label>
+                <input name="unique_dst_ips" required>
+
+                <label>Connection Attempts</label>
+                <input name="conn_attempts" required>
+
+                <label>Failed Connection Rate</label>
+                <input name="failed_conn_rate" required>
+
+                <label>CPU Usage (%)</label>
+                <input name="cpu_usage" required>
+
+                <label>Memory Usage (%)</label>
+                <input name="memory_usage" required>
+
+                <label>Power Draw</label>
+                <input name="power_draw" required>
+
+                <button type="submit">Predict Attack</button>
+
+            </form>
+        </div>
+
+        <!-- SMALL RESULT BOX -->
+        {% if prediction %}
+        <div class="result-card">
+
+            <h2>Prediction</h2>
+
+            <strong>{{ prediction }}</strong>
+
+            {% if confidence %}
+            <div class="confidence">
+                Confidence: {{ "%.2f"|format(confidence) }}%
+            </div>
+            {% endif %}
+
+            <div class="attack-explanation">
+
+                {% if prediction.lower() == "normal" %}
+                Network traffic appears safe.
+
+                {% elif prediction.lower() == "ddos" %}
+                High traffic flood detected.
+
+                {% elif prediction.lower() == "data exfiltration" %}
+                Possible sensitive data leak detected.
+
+                {% elif prediction.lower() == "portscan" %}
+                Ports are being scanned for vulnerabilities.
+
+                {% else %}
+                Suspicious behavior detected.
+                {% endif %}
+
+            </div>
+
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
