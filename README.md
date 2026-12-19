@@ -2,6 +2,14 @@
 
 A deep learning-based IoT network anomaly and attack detection system built with TensorFlow/Keras and served through a Flask web application. It combines an Autoencoder for feature compression with a 1D CNN-LSTM classifier to detect and categorize IoT traffic into four classes: **Normal**, **DDoS**, **Data Exfiltration**, and **Port Scan**.
 
+## Screenshots
+
+### Input Form
+![IoT Attack Detector Home](home.jpeg)
+
+### Prediction Result
+![Prediction Result](prediction.jpeg)
+
 ## Overview
 
 The detection pipeline consists of three stages:
@@ -51,6 +59,8 @@ Evaluated on the held-out test set (20,000 samples):
 ```text
 ANOMALY_NW/
 ├── app.py                                      # Flask web application
+├── home.jpeg                                   # Web UI input form screenshot
+├── prediction.jpeg                             # Prediction result screenshot
 ├── cnn_lstm_epoch2_train96.34_val99.61.keras   # Trained CNN-LSTM classifier
 ├── feature_encoder.keras                       # Trained Autoencoder encoder
 ├── scaler.pkl                                  # Fitted StandardScaler
